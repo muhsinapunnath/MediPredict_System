@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediPredict | Patient Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --accent-color: #00f2fe;
+            --bg-dark: #0f172a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: var(--bg-dark);
+            font-family: 'Segoe UI', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- MOVING BACKGROUND ELEMENTS --- */
+        
+        /* Heartbeat (ECG) Animation */
+        .ecg-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.15;
+            background: linear-gradient(90deg, transparent 49%, rgba(0, 242, 254, 0.1) 50%, transparent 51%);
+            background-size: 50px 50px;
+        }
+
+        .heartbeat-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 200%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--accent-color), transparent);
+            animation: moveLine 4s linear infinite;
+        }
+
+        @keyframes moveLine {
+            0% { transform: translateX(-50%) translateY(-50%); }
+            100% { transform: translateX(0%) translateY(-50%); }
+        }
+
+        /* Floating Medical "Plus" Particles */
+        .particle {
+            position: absolute;
+            color: var(--accent-color);
+            opacity: 0.3;
+            animation: float 10s infinite ease-in-out;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+            50% { transform: translateY(-100px) translateX(50px) rotate(180deg); }
+        }
+
+        /* Glassmorphism Card */
+        .login-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 45px;
+            width: 420px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            color: white;
+            z-index: 10;
+        }
+
+        .logo-text {
+            font-weight: 800;
+            font-size: 2rem;
+            background: linear-gradient(to right, #fff, var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 12px;
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+            color: white;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-color), #3b82f6);
+            border: none;
+            padding: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ecg-container">
+        <div class="heartbeat-line"></div>
+    </div>
+
+    <div class="particle" style="top:20%; left:10%; font-size: 30px;">+</div>
+    <div class="particle" style="top:70%; left:80%; font-size: 20px;">+</div>
+    <div class="particle" style="top:40%; left:85%; font-size: 25px;">+</div>
+    <div class="particle" style="top:80%; left:15%; font-size: 15px;">+</div>
+
+    <div class="login-card">
+        <div class="text-center mb-5">
+            <h2 class="logo-text">MediPredict</h2>
+            <div style="height: 2px; width: 50px; background: var(--accent-color); margin: 10px auto;"></div>
+            <p class="text-secondary small">SECURE PATIENT PORTAL</p>
+        </div>
+
+        <form action="/login" method="post">
+            <div class="mb-3">
+                <label class="form-label small text-uppercase text-secondary" style="font-weight:700;">Username</label>
+                <input type="text" name="username" class="form-control" placeholder="ID Number" required>
+            </div>
+            <div class="mb-4">
+                <label class="form-label small text-uppercase text-secondary" style="font-weight:700;">Password</label>
+                <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+            </div>
+
+            <button class="btn btn-primary w-100 mb-3 shadow-lg">Access Dashboard</button>
+            
+            <div class="text-center">
+                <a href="#" class="text-decoration-none small text-secondary hover-info">System Support</a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

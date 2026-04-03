@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    :root {
+        --primary-color: #2563eb;
+        --accent-color: #00f2fe;
+        --card-bg: rgba(255, 255, 255, 0.05);
+    }
+
+    /* --- Dashboard Container --- */
+    .dashboard-container {
+        padding-top: 2rem;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .welcome-text {
+        font-weight: 800;
+        background: linear-gradient(to right, #fff, var(--accent-color));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 2rem;
+    }
+
+    /* --- Glassmorphism Menu Cards --- */
+    .menu-card {
+        background: var(--card-bg);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        height: 100%;
+        color: white;
+    }
+
+    .menu-card:hover {
+        transform: translateY(-10px);
+        background: rgba(255, 255, 255, 0.1);
+        border-color: var(--accent-color);
+        box-shadow: 0 15px 30px rgba(0, 242, 254, 0.2);
+    }
+
+    .icon-box {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+        transition: transform 0.3s ease;
+    }
+
+    .menu-card:hover .icon-box {
+        transform: scale(1.2) rotate(5deg);
+    }
+
+    .card-title {
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .btn-action {
+        border-radius: 12px;
+        font-weight: 600;
+        padding: 10px 25px;
+        transition: all 0.3s;
+        border: none;
+    }
+
+    /* Dynamic Button Colors based on action */
+    .btn-predict { background: linear-gradient(45deg, #2563eb, #00f2fe); color: white; }
+    .btn-history { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.3); color: white; }
+    .btn-history:hover { background: white; color: black; }
+    .btn-contact { background: #10b981; color: white; }
+    .btn-map { background: #f59e0b; color: white; }
+
+</style>
+
+<div class="dashboard-container">
+    <h2 class="welcome-text">Patient Dashboard</h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-3">
+            <div class="card menu-card text-center p-4">
+                <div class="card-body">
+                    <div class="icon-box">🔍</div>
+                    <h5 class="card-title">Predict Disease</h5>
+                    <p class="text-secondary small mb-4">Run AI diagnosis based on current symptoms</p>
+                    <a href="/predict-ui" class="btn btn-action btn-predict w-100">Start Analysis</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card menu-card text-center p-4">
+                <div class="card-body">
+                    <div class="icon-box">📜</div>
+                    <h5 class="card-title">Medical History</h5>
+                    <p class="text-secondary small mb-4">Review your previous health check reports</p>
+                    <a href="/history" class="btn btn-action btn-history w-100">View Logs</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card menu-card text-center p-4">
+                <div class="card-body">
+                    <div class="icon-box">👨‍⚕️</div>
+                    <h5 class="card-title">Consult Expert</h5>
+                    <p class="text-secondary small mb-4">Direct message to registered specialists</p>
+                    <a href="/contact" class="btn btn-action btn-contact w-100">Send Message</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card menu-card text-center p-4">
+                <div class="card-body">
+                    <div class="icon-box">📍</div>
+                    <h5 class="card-title">Nearby Care</h5>
+                    <p class="text-secondary small mb-4">Locate hospitals and clinics in your area</p>
+                    <a href="/map" class="btn btn-action btn-map w-100">Find Now</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

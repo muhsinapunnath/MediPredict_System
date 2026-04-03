@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Leaflet -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .map-container {
+            height: 60vh;
+        }
+
+        #map {
+            height: 100%;
+            width: 100%;
+        }
+
+        .doctor-section {
+            height: 40vh;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+
+        .doctor-card {
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="map-container">
+    <div id="map"></div>
+</div>
+
+<div class="doctor-section">
+    <div class="d-flex justify-content-between mb-3">
+        <h5>{{ title }}</h5>
+        <a href="/home" class="btn btn-outline-secondary btn-sm">⬅ Back</a>
+    </div>
+
+    <div id="doctorList"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+function getDistance(lat1, lon1, lat2, lon2) {
+    const R = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+
+    const a =
+        Math.sin(dLat/2) * Math.sin(dLat/2) +
+        Math.cos(lat1*Math.PI/180) *
+        Math.cos(lat2*Math.PI/180) *
+        Math.sin(dLon/2) * Math.sin(dLon/2);
+
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    return (R * c).toFixed(2);
+}
+
+navigator.geolocation.getCurrentPosition(position => {
+
+    const userLat = position.coords.latitude;
+    const userLng = position.coords.longitude;
+
+    const map = L.map('map').setView([userLat, userLng], 14);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    L.marker([userLat, userLng])
+        .addTo(map)
+        .bindPopup("📍 You are here")
+        .openPopup();
+
+    const doctors = {{ doctors | tojson }};
+    const list = document.getElementById("doctorList");
+
+    doctors.forEach(doc => {
+
+        const lat = userLat + (Math.random() - 0.5) / 300;
+        const lng = userLng + (Math.random() - 0.5) / 300;
+
+        const distance = getDistance(userLat, userLng, lat, lng);
+
+        L.marker([lat, lng])
+            .addTo(map)
+            .bindPopup(`<b>${doc.name}</b><br>${doc.specialization}<br>${distance} km`);
+
+        list.innerHTML += `
+    <div class="doctor-card bg-white">
+        <h6>${doc.name}</h6>
+        <p class="mb-1">${doc.specialization}</p>
+        <p class="mb-1"><strong>Distance:</strong> ${distance} km</p>
+        <p class="mb-2">
+            <strong>📞 Contact:</strong> ${doc.phone}
+        </p>
+        <button class="btn btn-sm btn-outline-primary"
+                onclick="copyNumber('${doc.phone}')">
+            Copy Number
+        </button>
+    </div>
+`;
+    });
+
+});
+function copyNumber(number) {
+    navigator.clipboard.writeText(number);
+    alert("Phone number copied: " + number);
+}
+</script>
+
+</body>
+</html>
